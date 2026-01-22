@@ -1,0 +1,364 @@
+
+/* Tipografia e variáveis padrão (Modo Claro) */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+:root {
+  /* Azul */
+  --primary: #1e4fb9;           /* Azul elegante primário */
+  --primary-600: #173f96;       /* Azul escuro para hover */
+
+  /* Laranja menos saturado */
+  --secondary: #e68a00;         /* Laranja  */
+  --secondary-600: #c27200;     /* Hover */
+
+  /* Fundo claro  */
+  --bg: #f4f6fb;                /* Cinza-azulado  */
+
+  /* Textos modernizados */
+  --text: #1e293b;              /* Cinza-azul  */
+  --muted: #6b7280;             /* Cinza suave */
+
+  /* Cartões */
+  --card: #ffffff;
+  --border: #d1d5db;            /* Border mais leve e elegante */
+
+  /* Botões e realces */
+  --accent: var(--primary);
+  --accent-contrast: #ffffff;
+
+  /* Sombras suaves */
+  --shadow: 0 8px 18px rgba(0, 0, 0, 0.10);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================
+   Modo Escuro
+========================== */
+body.dark {
+  --bg: #111827;               /* Azul grafite */
+  --text: #e5e7eb;             /* Cinza muito claro */
+  --muted: #9ca3af;            /* Cinza médio */
+  --card: #1f2937;             /* Grafite premium */
+  --border: #374151;           /* Borda escura */
+
+  /* Azul no dark */
+  --primary: #3b82f6;          /* Azul vivo */
+  --primary-600: #2563eb;
+
+  /* Laranja escuro */
+  --secondary: #f59e0b;
+  --secondary-600: #d97706;
+
+  --accent: var(--primary);
+  --accent-contrast: #000;
+
+  /* Sombra suave e difusa */
+  --shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+}
+
+
+header {
+  position: relative;             
+  text-align: center;
+  padding: 5px 0;
+  background-color: var(--card);
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+  min-height: 60px;               
+}
+
+/* LOGO REDONDO */
+.logo-empresa {
+  position: absolute;
+  left: 5rem;                      /* Distância da borda esquerda */
+  top: 50%;                        /* Centraliza verticalmente */
+  transform: translateY(-50%);     /* Ajuste de centralização */
+  width: 50px;                     /* Tamanho pequeno */
+  height: 50px;                    /* Tamanho pequeno */
+  border-radius: 50%;              /* Deixa redonda */
+  object-fit: cover;               /* Corta para caber no círculo */
+  border: 2px solid var(--border); /* Contorno sutil */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12); /* Leve relevo */
+}
+
+
+/* RESET & base */
+* { box-sizing: border-box; }
+html, body {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: "Roboto", system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.4s ease, color 0.3s ease;
+}
+
+/* CONTAINER */
+.container {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+  flex: 1;
+}
+
+/* TÍTULO */
+h1 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 20px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+
+/* ===========================
+   Switch Dark Mode - estilo iOS
+   =========================== */
+.theme-toggle {
+  position: absolute !important;
+  top: 25px;          
+  right: 16px;
+  z-index: 2000;   
+}
+
+@supports (padding: max(0px)) {
+  .theme-toggle {
+    position: absolute !important;
+    top: max(25px, env(safe-area-inset-top));
+    right: max(16px, env(safe-area-inset-right));
+  }
+}
+
+
+/* Esconde o checkbox nativo, mantém acessível para teclado/AT */
+.theme-toggle__checkbox {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Trilha do switch */
+.theme-toggle__label {
+  --switch-w: 58px;
+  --switch-h: 30px;
+  --pad: 3px;
+
+  display: inline-flex;
+  align-items: center;
+  width: var(--switch-w);
+  height: var(--switch-h);
+  border-radius: calc(var(--switch-h) / 2);
+  padding: var(--pad);
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease;
+  position: relative;
+  user-select: none;
+}
+
+/* Ícones sol/lua */
+.theme-toggle__icon {
+  position: absolute;
+  font-size: 14px;
+  line-height: 1;
+  opacity: 0.85;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+.theme-toggle__icon.sun { left: 8px; color: #f9d71c; }
+.theme-toggle__icon.moon { right: 8px; color: #ffd591; }
+
+/* Botão (knob) */
+.theme-toggle__knob {
+  position: absolute;
+  top: var(--pad);
+  left: var(--pad);
+  width: calc(var(--switch-h) - (var(--pad) * 2));
+  height: calc(var(--switch-h) - (var(--pad) * 2));
+  border-radius: 50%;
+  background: linear-gradient(180deg, #fff, #eaeaea);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+/* Foco de acessibilidade */
+.theme-toggle__checkbox:focus-visible + .theme-toggle__label {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Estado: DARK (checkbox marcado) */
+.theme-toggle__checkbox:checked + .theme-toggle__label {
+  /* trilha usa card escuro e borda escura já no modo dark */
+  background: color-mix(in oklab, var(--primary) 12%, var(--card));
+  border-color: #3a3a3a;
+}
+.theme-toggle__checkbox:checked + .theme-toggle__label .theme-toggle__knob {
+  transform: translateX(calc(var(--switch-w) - var(--switch-h)));
+  background: linear-gradient(180deg, #2f2f2f, #1e1e1e);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+/* Ícones animando conforme estado */
+.theme-toggle__checkbox:not(:checked) + .theme-toggle__label .moon {
+  opacity: 0.45;
+  transform: translateX(3px);
+}
+.theme-toggle__checkbox:checked + .theme-toggle__label .sun {
+  opacity: 0.45;
+  transform: translateX(-3px);
+}
+
+/* ÁREA DE UPLOAD */
+.actions { text-align: center; margin-bottom: 20px; }
+.input-upload {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  border: 2px dashed var(--border);
+  background: var(--card);
+  color: var(--muted);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+.input-upload:hover { border-color: var(--accent); transform: translateY(-3px); }
+.input-upload input[type="file"] {
+  position: absolute; inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* FILTROS */
+.filters { text-align: center; margin-bottom: 20px; }
+.filters label { margin: 0 6px; }
+.filters input[type="date"] {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+}
+.button {
+  padding: 12px 18px;
+  border: none;
+  margin-left: 10px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  font-weight: 600;
+  transition: transform 0.2s ease, filter 0.2s ease, background-color 0.2s ease;
+}
+.button:hover { 
+  transform: translateY(-2px); 
+  background-color: var(--primary-600);
+  filter: brightness(1.02); 
+}
+.button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* GRID & CARDS */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.full-span { grid-column: 1 / -1; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.card:hover { transform: translateY(-3px); }
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.card-title { font-weight: 600; color: var(--text); }
+
+/* Badge usa a cor secundária (laranja) */
+.card-badge {
+  background: color-mix(in oklab, var(--secondary) 18%, transparent);
+  color: var(--secondary-600);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid color-mix(in oklab, var(--secondary) 35%, transparent);
+}
+
+/* ÁREA DE GRÁFICO */
+.plot { width: 100%; height: 380px; }
+
+/* RESUMO */
+#resumo {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+#resumo .card p { font-size: 1.2rem; font-weight: 700; }
+
+/* DETALHES */
+#detalhes { font-size: 14px; color: var(--text); }
+
+.footer {
+  margin-top: 20px;
+  text-align: center;
+  color: var(--muted);
+  background: var(--bg);        
+  padding: 16px 0;
+}
+
+
+/* RESPONSIVO */
+@media (max-width: 980px) {
+  .grid { grid-template-columns: 1fr; }
+  #resumo { flex-direction: column; }
+}
+@media (max-width: 560px) {
+  .button, .input-upload { width: 100%; }
+}
+@media (max-width: 400px) {
+  h1 { font-size: 1.5rem; }
+}
+
+/* Preferência por reduzir movimento */
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle__label,
+  .theme-toggle__icon,
+  .theme-toggle__knob,
+  .button {
+    transition: none !important;
+  }
+}
+
+
+/* Ajustes responsivos (logo) */
+@media (max-width: 560px) {
+  .logo-empresa {
+    left: 12px;
+    width: 34px;
+    height: 34px;
+  }
+}

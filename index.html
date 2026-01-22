@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard de Transportes</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Bibliotecas -->
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+  <!-- App -->
+  <script defer src="app.js"></script>
+</head>
+<body>
+
+    
+<header>
+  <img class="logo-empresa" src="./img/tumelero_materiais_de_constru_o_s_a_logo.jpeg" alt="Logo da Empresa">
+  <h1>Dashboard de Ocorrências</h1>
+</header
+
+
+    <main>
+  <div class="container">
+    
+<!-- Switch de Tema (fixo no canto superior direito) -->
+<div class="theme-toggle" aria-label="Alternar modo de cor">
+  <input type="checkbox" id="toggleTheme" class="theme-toggle__checkbox" aria-label="Alternar tema claro/escuro" />
+  <label for="toggleTheme" class="theme-toggle__label">
+    <span class="theme-toggle__icon sun" aria-hidden="true">☀️</span>
+    <span class="theme-toggle__icon moon" aria-hidden="true">🌙</span>
+    <span class="theme-toggle__knob" aria-hidden="true"></span>
+  </label>
+</div>
+<!-- Fim do Switch de Tema -->
+
+    <!-- Upload de arquivo -->
+    <div class="actions">
+      <label class="input-upload">
+        <span>📄 Selecione sua planilha (.xlsx/.xls)</span>
+        <input type="file" id="upload" accept=".xlsx,.xls" />
+      </label>
+    </div>
+
+    <!-- Filtros -->
+    <div class="filters">
+      <label>Data inicial: <input type="date" id="dataInicio"></label>
+      <label>Data final: <input type="date" id="dataFim"></label>
+      <button class="button" id="btnAplicarFiltro" type="button">Aplicar Filtro</button>
+    </div>
+
+    <!-- Resumo geral -->
+    <div id="resumo">
+      <div class="card">
+        <h3>Valor Total</h3>
+        <p id="resumoValor">R$ 0,00</p>
+      </div>
+      <div class="card">
+        <h3>Total de CT-es</h3>
+        <p id="resumoCTes">0</p>
+      </div>
+      <div class="card">
+        <h3>Transportadores</h3>
+        <p id="resumoTransportadores">0</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Distribuição das Situações</div>
+          <div class="card-badge">Situação</div>
+        </div>
+        <div id="graficoSituacao" class="plot"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Valor por Transportador</div>
+          <div class="card-badge">Financeiro</div>
+        </div>
+        <div id="graficoValor" class="plot"></div>
+      </div>
+
+      <div class="card full-span">
+        <div class="card-header">
+          <div class="card-title">Detalhes da Seleção</div>
+          <div class="card-badge">Interativo</div>
+        </div>
+        <div id="detalhes">
+          <em>Clique em uma transportadora para ver os detalhes aqui.</em>
+        </div>
+      </div>
+    </div>
+ </main>
+ <footer>
+    <div class="footer">
+      Gráficos criados para visualização de Dashboard de Ocorrências de Transportes.
+    </div>
+ </footer>
+  </div>
+</body>
+</html>
